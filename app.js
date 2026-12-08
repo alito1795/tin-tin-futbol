@@ -76,7 +76,15 @@ $("matchForm").addEventListener("submit",e=>{
  if(m.h1>m.hg||m.a1>m.ag||m.hc1>m.hc||m.ac1>m.ac){alert("Los datos de la primera parte no pueden superar el total del partido.");return}
  db.matches.push(m);e.target.reset();saveDB();alert("Partido guardado correctamente.");
 });
-$("analyzeBtn").onclick=()=>{const h=$("homeTeam").value.trim(),a=$("awayTeam").value.trim();if(!h||!a||h.toLowerCase()===a.toLowerCase()){alert("Introduce dos equipos diferentes.");return}renderAnalysis(h,a)};
+$("analyzeBtn").addEventListener("click",()=>{
+ const h=$("homeTeam").value.trim(),a=$("awayTeam").value.trim(),out=$("analysisOutput");
+ if(!h||!a){out.className="empty";out.textContent="Escribe el nombre del equipo local y del equipo visitante antes de analizar.";out.scrollIntoView({behavior:"smooth",block:"start"});return;}
+ if(h.toLowerCase()===a.toLowerCase()){out.className="empty";out.textContent="Selecciona dos equipos diferentes.";out.scrollIntoView({behavior:"smooth",block:"start"});return;}
+ const countH=teamMatches(h).length,countA=teamMatches(a).length;
+ if(countH===0&&countA===0){out.className="empty";out.innerHTML="No hay partidos registrados para ninguno de los dos equipos. Primero entra en <b>Partidos</b> y guarda resultados anteriores de ambos equipos; después vuelve a <b>Analizar</b>. Esta versión todavía no descarga estadísticas automáticamente.";out.scrollIntoView({behavior:"smooth",block:"start"});return;}
+ try{renderAnalysis(h,a);out.scrollIntoView({behavior:"smooth",block:"start"});}
+ catch(err){console.error("Error al analizar:",err);out.className="empty";out.textContent="No se pudo completar el análisis. Comprueba los datos guardados y vuelve a intentarlo.";}
+});
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")});
 $("exportBtn").onclick=()=>download("tintan-futbol-copia.json",JSON.stringify(db,null,2),"application/json");
 $("csvBtn").onclick=()=>{const keys=["date","competition","home","away","hg","ag","hc","ac","h1","a1","hc1","ac1","hat","aat","hsot","asot","hr","ar"];const csv=[keys.join(";"),...db.matches.map(m=>keys.map(k=>String(m[k]??"").replaceAll("; ",", ")).join(";"))].join("\n");download("tintan-partidos.csv","\ufeff"+csv,"text/csv")};
