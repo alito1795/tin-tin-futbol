@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b52">
+  <meta name="description" content="TIN TAN FÚTBOL: comparador y analizador estadístico de partidos.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>TIN TAN FÚTBOL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="crest">TT</div><div><h1>TIN TAN FÚTBOL</h1><p>Comparador y predictor estadístico</p></div></div>
+  <span id="connection" class="pill">Comprobando conexión…</span>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="analysis">Analizar</button>
+  <button class="tab" data-tab="records">Partidos</button>
+  <button class="tab" data-tab="history">Pronósticos</button>
+  <button class="tab" data-tab="data">Datos</button>
+</nav>
+<main>
+<section id="analysis" class="panel active">
+  <div class="section-head"><div><h2>Analizar enfrentamiento</h2><p>Compara el rendimiento registrado de ambos equipos.</p></div></div>
+  <div class="card">
+    <div class="two">
+      <label>Equipo local<input id="homeTeam" list="teamsList" placeholder="Ej. Real Madrid"></label>
+      <label>Equipo visitante<input id="awayTeam" list="teamsList" placeholder="Ej. Barcelona"></label>
+      <datalist id="teamsList"></datalist>
+    </div>
+    <div class="two">
+      <label>Fecha del partido<input id="matchDate" type="date"></label>
+      <label>Competición<input id="competition" placeholder="Ej. LaLiga"></label>
+    </div>
+    <button id="analyzeBtn" class="primary wide">ANALIZAR PARTIDO</button>
+    <p class="hint">El análisis utiliza los partidos que hayas guardado. Con pocos datos, la fiabilidad será limitada.</p>
+  </div>
+  <div id="analysisOutput" class="empty">Selecciona dos equipos para generar un informe.</div>
+</section>
+
+<section id="records" class="panel">
+  <div class="section-head"><div><h2>Registrar partido</h2><p>Añade estadísticas para alimentar el motor de análisis.</p></div></div>
+  <form id="matchForm" class="card">
+    <div class="two">
+      <label>Fecha<input name="date" type="date" required></label>
+      <label>Competición<input name="competition" placeholder="Liga / Copa"></label>
+      <label>Equipo local<input name="home" list="teamsList" required></label>
+      <label>Equipo visitante<input name="away" list="teamsList" required></label>
+      <label>Goles local<input name="hg" type="number" min="0" max="30" value="0" required></label>
+      <label>Goles visitante<input name="ag" type="number" min="0" max="30" value="0" required></label>
+      <label>Córneres local<input name="hc" type="number" min="0" max="40" value="0"></label>
+      <label>Córneres visitante<input name="ac" type="number" min="0" max="40" value="0"></label>
+      <label>Goles local 1.ª parte<input name="h1" type="number" min="0" max="20" value="0"></label>
+      <label>Goles visitante 1.ª parte<input name="a1" type="number" min="0" max="20" value="0"></label>
+      <label>Córneres local 1.ª parte<input name="hc1" type="number" min="0" value="0"></label>
+      <label>Córneres visitante 1.ª parte<input name="ac1" type="number" min="0" value="0"></label>
+      <label>Ataques peligrosos local<input name="hat" type="number" min="0" value="0"></label>
+      <label>Ataques peligrosos visitante<input name="aat" type="number" min="0" value="0"></label>
+      <label>Remates a puerta local<input name="hsot" type="number" min="0" value="0"></label>
+      <label>Remates a puerta visitante<input name="asot" type="number" min="0" value="0"></label>
+      <label>Días descanso local<input name="hr" type="number" min="0" max="30" value="5"></label>
+      <label>Días descanso visitante<input name="ar" type="number" min="0" max="30" value="5"></label>
+    </div>
+    <p class="hint">Los goles y córneres de la segunda parte se calculan restando los valores de la primera parte al total.</p>
+    <button class="primary wide" type="submit">GUARDAR PARTIDO</button>
+  </form>
+  <div id="recordsList"></div>
+</section>
+
+<section id="history" class="panel">
+  <div class="section-head"><div><h2>Historial de pronósticos</h2><p>Registra predicciones y comprueba después el resultado.</p></div></div>
+  <div id="predictionsList" class="empty">Todavía no hay pronósticos guardados.</div>
+</section>
+
+<section id="data" class="panel">
+  <div class="section-head"><div><h2>Datos y copias de seguridad</h2><p>Los registros se guardan en este dispositivo.</p></div></div>
+  <div class="card stack">
+    <button id="exportBtn" class="secondary">Exportar copia JSON</button>
+    <label class="filelabel">Importar copia JSON<input id="importFile" type="file" accept=".json,application/json"></label>
+    <button id="csvBtn" class="secondary">Descargar partidos CSV</button>
+    <button id="clearBtn" class="danger">Borrar todos los datos</button>
+  </div>
+  <div class="card">
+    <h3>Conexión de estadísticas automáticas</h3>
+    <p>Esta versión funciona sin conexión con datos introducidos manualmente o importados. Para obtener resultados, lesiones, córneres y ataques automáticamente habrá que conectar un proveedor de datos y guardar su clave API en un servicio seguro, nunca dentro del código público de GitHub.</p>
+    <p class="hint">No se muestran estadísticas inventadas ni se consultan fuentes externas en esta versión.</p>
+  </div>
+</section>
+</main>
+<footer>TIN TAN FÚTBOL · Herramienta estadística, no garantiza resultados.</footer>
+<script src="app.js"></script>
+</body>
+</html>

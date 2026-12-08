@@ -1,0 +1,19 @@
+{
+  "name": "TIN TAN FÚTBOL",
+  "short_name": "TinTan Fútbol",
+  "description": "Comparador y predictor estadístico de fútbol",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#102b52",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
